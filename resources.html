@@ -1,1 +1,557 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Client Resources | Insurance With Angela</title><style>body{font:18px Arial,sans-serif;color:#333;background:#e0f4f1;max-width:700px;margin:40px auto;padding:24px}a{color:#006d77}</style><h1>Client Resources</h1><p>Private resources are temporarily available by request. If you have hired Angela as your broker, email <a href="mailto:health@insurancewithangela.com">health@insurancewithangela.com</a> for access. Do not send sensitive information by email.</p><p><a href="index.html">Return to Insurance With Angela</a></p></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO -->
+  <title>Client Resources | Insurance With Angela</title>
+  <meta name="description" content="Insurance With Angela - Licensed Massachusetts Health Connector broker helping small businesses find affordable health insurance.">
+
+  <!-- Social Sharing (Open Graph / Twitter) -->
+  <meta property="og:title" content="Insurance With Angela">
+  <meta property="og:description" content="Licensed Massachusetts Health Connector broker for small businesses.">
+  <meta property="og:image" content="https://insurancewithangela.com/images/ma-flag.png">
+  <meta property="og:url" content="https://insurancewithangela.com">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Favicon / App Icons -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+
+
+
+
+  <style>
+    body, html {
+      margin: 0; padding: 0;
+      font-family: Arial, sans-serif;
+      background: url('images/background.jpg') no-repeat center center fixed;
+      background-size: cover;
+    }
+    .hero-card {
+      max-width: 1200px;
+      margin: 30px auto;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+      padding: 40px;
+      text-align: center;
+    }
+    .accordion-item { background: #f8f9fa; }
+    .accordion-button { font-weight: bold; color: #006d77; }
+    .accordion-body a { display: block; margin: 8px 0; }
+    footer {
+      margin-top: 60px;
+      padding: 30px 20px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.97);
+      border-top: 1px solid #ccc;
+      font-size: 0.95rem;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+    }
+    footer a {
+      margin: 0 8px;
+      color: #006d77;
+      font-weight: bold;
+      text-decoration: none;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+    footer .disclaimer {
+      font-size: 0.85rem;
+      margin-top: 12px;
+      color: #444;
+      max-width: 1000px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .floating-hire {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: #006d77;
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 50px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      text-decoration: none;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+      transition: all 0.3s ease;
+      z-index: 1000;
+    }
+    .floating-hire:hover { background:#004f55; transform:scale(1.08); }
+    #password-screen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background: rgba(255,255,255,0.9);
+    }
+    #resources-content { display: none; }
+    .back-link {
+      margin-top: 20px;
+    }
+
+    /* ===== Responsive Styles ===== */
+    @media (max-width: 768px) {
+      .hero-card, footer {
+        width: 95%;
+        margin: 15px auto;
+        padding: 20px;
+      }
+      .hero-card h1 { font-size: 2rem; }
+      .hero-card h4 { font-size: 1rem; }
+      .accordion .accordion-button {
+        font-size: 1rem;
+        padding: 12px;
+      }
+      .floating-hire {
+        bottom: 15px;
+        right: 15px;
+        font-size: 1rem;
+        padding: 10px 20px;
+      }
+      footer { font-size: 0.85rem; }
+      footer .disclaimer { font-size: 0.8rem; line-height: 1.4; }
+      #password-screen .card {
+        margin: 0 10px;
+        padding: 20px;
+      }
+    }
+
+
+  </style>
+</head>
+<body>
+
+  <!-- Password Screen -->
+  <div id="password-screen">
+    <div class="card p-4 shadow" style="max-width:400px; width:100%;">
+      <h4 class="mb-3">🔒 Enter Password to Access Resources</h4>
+      <input type="password" id="password-input" class="form-control mb-3" placeholder="Enter password">
+      <button class="btn btn-primary w-100" onclick="checkPassword()">Unlock</button>
+      <p id="error-msg" class="text-danger mt-2" style="display:none;">Incorrect password. Try again.</p>
+    </div>
+    <div class="back-link mt-3">
+      <a href="index.html" class="btn btn-secondary">⬅ Back to Home</a>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div id="resources-content">
+    <section class="hero-card">
+      <h1>Health Connector Resources</h1>
+      <h4>Guides, Tools, and Forms for Small Businesses</h4>
+    </section>
+
+    <div class="accordion container mb-5" id="resourceAccordion">
+
+      <!-- Section 1 -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingOne">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+            Get Started / Sign Up
+          </button>
+        </h2>
+        <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#resourceAccordion">
+          <div class="accordion-body">
+            <a href="https://business.mahealthconnector.org/users/sign_up" target="_blank">How to create an account</a>
+            <a href="https://business.mahealthconnector.org/" target="_blank">Already have an account? Login</a>
+            <a href="https://business.mahealthconnector.org/get-a-quote/employer-details" target="_blank">Employer Quick Quote (upload your roster)</a>
+            <a href="https://www.mahealthconnector.org/help-center-answers/general-information/when-is-open-enrollment-and-when-do-health-connector-plans-start" target="_blank">When is Open Enrollment and when do Health Connector plans start?</a>
+            <a href="https://www.mahealthconnector.org/business/help-center/faqs " target="_blank">Frequently Asked Questions</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 2 -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingTwo">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+            Employer Tools & Resources
+          </button>
+        </h2>
+        <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#resourceAccordion">
+          <div class="accordion-body">
+            <a href="https://betterhealthconnector.com/business/employer-tools" target="_blank">Employer Toolkit</a>
+            <a href="https://betterhealthconnector.com/business/forms" target="_blank">Employer Forms</a>
+            <a href="https://betterhealthconnector.com/employer-coverage-deadlines" target="_blank">Deadlines for Employer-Sponsored Coverage</a>
+            <a href="https://www.mahealthconnector.org/help-center-answers/general-information/when-is-open-enrollment-and-when-do-health-connector-plans-start" target="_blank">When is Open Enrollment and when do Health Connector plans start?</a>
+            <a data-file="Small Business Health Care Tax Credit.pdf" target="_blank">Small Business Health Care Tax Credit</a>
+            <a data-file="Employer-Appeal-Request-Form" target="_blank">Employer Appeal Request</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 3: COBRA -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingThree">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+            COBRA Resources
+          </button>
+        </h2>
+        <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#resourceAccordion">
+          <div class="accordion-body">
+            <a data-file="COBRA-Election-Notice-and-Form-Template-2020.pdf" target="_blank">COBRA Election Notice & Form Template</a>
+            <a data-file="COBRA-Employee-Overview-2020.pdf" target="_blank">COBRA Employee Overview</a>
+            <a data-file="COBRA-Employer-Overview-2020.pdf" target="_blank">COBRA Employer Overview</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 4 -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingFour">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour">
+            Policies & Requirements
+          </button>
+        </h2>
+        <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#resourceAccordion">
+          <div class="accordion-body">
+            <a href="https://betterhealthconnector.com/business/business-resource-center/policies" target="_blank">Employer Policy Guide</a>
+            <a href="https://betterhealthconnector.com/business/employers/employer-resources-and-information" target="_blank">Employer Resources</a>
+            <a href="https://betterhealthconnector.com/business/employers/employer-verification-checklist" target="_blank">Small Business Verification Document List</a>
+            <a href="https://betterhealthconnector.com/business/employers/small-business-tax-credit" target="_blank">The Small Business Health Care Tax Credit</a>
+            <a href="https://betterhealthconnector.com/employer-coverage-deadlines" target="_blank">Deadlines for Employer-Sponsored Coverage</a>
+            <a data-file="Employer-Appeal-Request-Form" target="_blank">Employer Appeal Request</a>
+            <a data-file="Small Business Health Care Tax Credit.pdf" target="_blank">Small Business Health Care Tax Credit</a>
+            <a href="https://www.mahealthconnector.org/business/help-center/faqs " target="_blank">Frequently Asked Questions</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 5 -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingFive">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive">
+            Employee Coverage & Options
+          </button>
+        </h2>
+        <div id="collapseFive" class="accordion-collapse collapse" data-bs-parent="#resourceAccordion">
+          <div class="accordion-body">
+            <a href="https://www.mahealthconnector.org/business/employers/employee-choice" target="_blank">Employee Plan Options</a>
+            <a href="https://betterhealthconnector.com/business/business-resource-center/plan-information" target="_blank">Basic / Comprehensive </a>
+            <a href="https://betterhealthconnector.com/get-started/small-businesses/small-group-dental-coverage" target="_blank">Altus Dental / Delta Dental MA </a>
+            <a href="https://www.mahealthconnector.org/employer-resources" target="_blank">Coverage Options for Non-Benefits Eligible Employees or Former Employees: Information for Employers</a>
+            <a href="https://betterhealthconnector.com/employer-coverage-deadlines" target="_blank">Deadlines for Employer-Sponsored Coverage</a>
+            <a href="https://www.mahealthconnector.org/help-center-answers/business/how-to-enroll-new-employees-in-health-coverage" target="_blank">Enroll a New Employee</a>
+            <a href="https://www.mahealthconnector.org/turning-26-special-enrollment" target="_blank">Turning 26? What you need to know</a>
+<br>
+            <a href="https://www.mahealthconnector.org/get-started/special-enrollment-period" target="_blank">Special Enrollment Period/ Types of Qualifying Events for Special Enrollment Period (SEP)</a>
+            <a data-file="Health Connector Policy Mid-Year Life Events or Qualifying Events.pdf" target="_blank">Health Connector Policy Mid-Year Life Events or Qualifying Events</a>
+            <a data-file="SEP Special Enrollment.pdf" target="_blank">SEP: Special Enrollment</a>
+<br>           
+            <a href="https://massit.hylandcloud.com/203AppNet/UnityForm.aspx?key=UFKey" target="_blank">Waiving Coverage</a>
+            <a href="https://www.mahealthconnector.org/help-center-answers/business/how-to-enroll-new-employees-in-health-coverage#waiving-coverage" target="_blank">Office Of Protection Waiver Request Form</a>
+            <a href="https://www.mass.gov/how-to/how-to-request-an-open-enrollment-waiver" target="_blank">Do you have a waiver from the Office of Patient Protection?</a>
+            <a data-file="Waiving Insurance.pdf" target="_blank">Waiving Insurance</a>
+
+<br>           
+            <a href="https://www.mahealthconnector.org/help-center-answers/general-information/when-is-open-enrollment-and-when-do-health-connector-plans-start" target="_blank">When is Open Enrollment and when do Health Connector plans start?</a>
+            <a data-file="Employer-Appeal-Request-Form" target="_blank">Employer Appeal Request</a>
+            <a href="https://www.mahealthconnector.org/business/help-center/faqs " target="_blank">Frequently Asked Questions</a>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 6 -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingSix">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSix">
+            Wellness & ConnectWell
+          </button>
+        </h2>
+        <div id="collapseSix" class="accordion-collapse collapse" data-bs-parent="#resourceAccordion">
+          <div class="accordion-body">
+            <a href="https://betterhealthconnector.com/business/employers/connectwell-for-employers" target="_blank">ConnectWell Wellness Program</a>
+            <p>The savings to the employer are up to 15% and the employees enrolled in your group’s health plan <br>
+               will have a chance to win $ rewards (for qualifying wellness activities). Employers can participate too! !</p>
+            <a href="https://betterhealthconnector.com/business/business-resource-center/connectwell-qualifying-activities" target="_blank">Qualifying Activities</a>
+            <a href="https://betterhealthconnector.com/business/employees/connectwell-activity-submission-form" target="_blank">ConnectWell wellness rebate form</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 7 -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingSeven">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSeven">
+            Payments & Renewals
+          </button>
+        </h2>
+        <div id="collapseSeven" class="accordion-collapse collapse" data-bs-parent="#resourceAccordion">
+          <div class="accordion-body">
+            <a href="https://betterhealthconnector.com/employer-coverage-deadlines" target="_blank">Deadlines for Employer-Sponsored Coverage</a>
+            <a href="https://betterhealthconnector.com/help-center-answers/business/how-to-pay-your-premiums-online" target="_blank">Guide to Making Payments & Renewals</a>
+            <a href="https://betterhealthconnector.com/business/business-resource-center/business-plan-renewal-information" target="_blank">Renewing Your Business’s Coverage with the Health Connector for Business Platform</a>
+            <a href="https://betterhealthconnector.com/help-center-answers/business/how-to-pay-your-premiums-online" target="_blank">How to make Premiums Online</a>
+            <a href="https://betterhealthconnector.com/help-center-answers/business/how-to-pay-your-premiums-online" target="_blank">Setting up AutoPay (Recurring Payments)</a>
+            <a href="https://betterhealthconnector.com/help-center-answers/business/how-to-pay-your-premiums-online" target="_blank">Turning off AutoPay (Recurring Payments)</a>
+            <a href="https://betterhealthconnector.com/help-center-answers/business/how-to-pay-your-premiums-online"" target="_blank">Making One-Time Payment</a>
+            <a data-file="Small Business Health Care Tax Credit.pdf" target="_blank">Small Business Health Care Tax Credit</a>
+
+          </div>
+        </div>
+      </div>
+
+
+
+
+<!-- Section 8 -->
+<div class="accordion-item">
+  <h2 class="accordion-header" id="headingEight">
+    <button class="accordion-button collapsed" type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#collapseEight"
+            aria-expanded="false"
+            aria-controls="collapseEight">
+      50 Things to Know About the Massachusetts Health Connector for Small Businesses
+    </button>
+  </h2>
+
+  <div id="collapseEight" class="accordion-collapse collapse"
+       aria-labelledby="headingEight"
+       data-bs-parent="#resourceAccordion">
+    <div class="accordion-body">
+
+      <!-- Eligibility and Enrollment -->
+      <h5>Eligibility and Enrollment</h5>
+      <a href="#" onclick="playVideo('Enrollment1.mp4','video1','thumb1');return false;">Small business definition</a><br>
+      <a href="#" onclick="playVideo('Enrollment2.mp4','video1','thumb1');return false;">Minimum employees</a><br>
+      <a href="#" onclick="playVideo('Enrollment3.mp4','video1','thumb1');return false;">Massachusetts location</a><br>
+      <a href="#" onclick="playVideo('Enrollment4.mp4','video1','thumb1');return false;">Coverage offer</a><br>
+      <a href="#" onclick="playVideo('Enrollment5.mp4','video1','thumb1');return false;">Employee participation</a><br>
+      <a href="#" onclick="playVideo('Enrollment6.mp4','video1','thumb1');return false;">Contribution requirements</a><br>
+      <a href="#" onclick="playVideo('Enrollment7.mp4','video1','thumb1');return false;">Single application</a><br>
+      <a href="#" onclick="playVideo('Enrollment8.mp4','video1','thumb1');return false;">Online registration</a><br>
+      <a href="#" onclick="playVideo('Enrollment9.mp4','video1','thumb1');return false;">Online process</a><br>
+      <a href="#" onclick="playVideo('Enrollment10.mp4','video1','thumb1');return false;">Assistance is available</a><br>
+      <div id="thumb1" style="margin-top:15px; text-align:center;">
+        <img src="images/play-button.jpg" alt="Click to play video" style="width:120px; cursor:pointer;"
+             onclick="playVideo('Enrollment1.mp4','video1','thumb1');">
+      </div>
+      <video id="video1" width="100%" height="360" controls style="margin-top:15px; display:none; border-radius:8px;">
+        <source src="" type="video/mp4">
+      </video>
+
+      <!-- Cost-Saving Benefits -->
+      <h5 class="mt-4">Cost-Saving Benefits</h5>
+      <a href="#" onclick="playVideo('Cost-saving-benefits1.mp4','video2','thumb2');return false;">Small Business Health Care Tax Credit</a><br>
+      <a href="#" onclick="playVideo('Cost-saving-benefits2.mp4','video2','thumb2');return false;">Savings opportunities</a><br>
+      <a href="#" onclick="playVideo('Cost-saving-benefits3.mp4','video2','thumb2');return false;">Wellness rebates</a><br>
+      <a href="#" onclick="playVideo('Cost-saving-benefits5.mp4','video2','thumb2');return false;">ConnectWell eligibility</a><br>
+      <a href="#" onclick="playVideo('Cost-saving-benefits6.mp4','video2','thumb2');return false;">Predictable costs</a><br>
+      <a href="#" onclick="playVideo('Cost-saving-benefits7.mp4','video2','thumb2');return false;">No enrollment fees</a><br>
+      <a href="#" onclick="playVideo('Cost-saving-benefits8.mp4','video2','thumb2');return false;">No extra fees</a><br>
+      <div id="thumb2" style="margin-top:15px; text-align:center;">
+        <img src="images/play-button.jpg" alt="Click to play video" style="width:120px; cursor:pointer;"
+             onclick="playVideo('Cost-saving-benefits1.mp4','video2','thumb2');">
+      </div>
+      <video id="video2" width="100%" height="360" controls style="margin-top:15px; display:none; border-radius:8px;">
+        <source src="" type="video/mp4">
+      </video>
+
+      <!-- Flexibility and Choice -->
+      <h5 class="mt-4">Flexibility and Choice</h5>
+      <a href="#" onclick="playVideo('Flexibility-and-choice1.mp4','video3','thumb3');return false;">Employee choice models</a><br>
+      <a href="#" onclick="playVideo('Flexibility-and-choice2.mp4','video3','thumb3');return false;">One Plan model</a><br>
+      <a href="#" onclick="playVideo('Flexibility-and-choice3.mp4','video3','thumb3');return false;">One Carrier model</a><br>
+      <a href="#" onclick="playVideo('Flexibility-and-choice4.mp4','video3','thumb3');return false;">One Level model</a><br>
+      <a href="#" onclick="playVideo('Flexibility-and-choice5.mp4','video3','thumb3');return false;">Control employer costs</a><br>
+      <a href="#" onclick="playVideo('Flexibility-and-choice6.mp4','video3','thumb3');return false;">Diverse plan options</a><br>
+      <a href="#" onclick="playVideo('Flexibility-and-choice7.mp4','video3','thumb3');return false;">Dental coverage</a><br>
+      <a href="#" onclick="playVideo('Flexibility-and-choice8.mp4','video3','thumb3');return false;">Multiple dental options</a><br>
+      <a href="#" onclick="playVideo('Flexibility-and-choice9.mp4','video3','thumb3');return false;">HSA-compatible plans</a><br>
+      <a href="#" onclick="playVideo('Flexibility-and-choice10.mp4','video3','thumb3');return false;">Out-of-state coverage</a><br>
+      <a href="#" onclick="playVideo('Flexibility-and-choice11.mp4','video3','thumb3');return false;">Compare plans easily</a><br>
+      <div id="thumb3" style="margin-top:15px; text-align:center;">
+        <img src="images/play-button.jpg" alt="Click to play video" style="width:120px; cursor:pointer;"
+             onclick="playVideo('Flexibility-and-choice1.mp4','video3','thumb3');">
+      </div>
+      <video id="video3" width="100%" height="360" controls style="margin-top:15px; display:none; border-radius:8px;">
+        <source src="" type="video/mp4">
+      </video>
+
+      <!-- Plan and Carrier Details -->
+      <h5 class="mt-4">Plan and Carrier Details</h5>
+      <a href="#" onclick="playVideo('Plan-and-carrier-details1.mp4','video4','thumb4');return false;">Seal of Approval</a><br>
+      <a href="#" onclick="playVideo('Plan-and-carrier-details2.mp4','video4','thumb4');return false;">Leading carriers</a><br>
+      <a href="#" onclick="playVideo('Plan-and-carrier-details3.mp4','video4','thumb4');return false;">Federally compliant</a><br>
+      <a href="#" onclick="playVideo('Plan-and-carrier-details4.mp4','video4','thumb4');return false;">Minimum creditable coverage</a><br>
+      <a href="#" onclick="playVideo('Plan-and-carrier-details5.mp4','video4','thumb4');return false;">Standardized plans</a><br>
+      <a href="#" onclick="playVideo('Plan-and-carrier-details6.mp4','video4','thumb4');return false;">Non-standardized plans</a><br>
+      <a href="#" onclick="playVideo('Plan-and-carrier-details7.mp4','video4','thumb4');return false;">Value-based design</a><br>
+      <div id="thumb4" style="margin-top:15px; text-align:center;">
+        <img src="images/play-button.jpg" alt="Click to play video" style="width:120px; cursor:pointer;"
+             onclick="playVideo('Plan-and-carrier-details1.mp4','video4','thumb4');">
+      </div>
+      <video id="video4" width="100%" height="360" controls style="margin-top:15px; display:none; border-radius:8px;">
+        <source src="" type="video/mp4">
+      </video>
+
+      <!-- Assistance and Support -->
+      <h5 class="mt-4">Assistance and Support</h5>
+      <a href="#" onclick="playVideo('Assistance-and-support1.mp4','video5','thumb5');return false;">Certified brokers</a><br>
+      <a href="#" onclick="playVideo('Assistance-and-support2.mp4','video5','thumb5');return false;">Online broker finder</a><br>
+      <a href="#" onclick="playVideo('Assistance-and-support3.mp4','video5','thumb5');return false;">Customer service</a><br>
+      <a href="#" onclick="playVideo('Assistance-and-support4.mp4','video5','thumb5');return false;">TTY services</a><br>
+      <div id="thumb5" style="margin-top:15px; text-align:center;">
+        <img src="images/play-button.jpg" alt="Click to play video" style="width:120px; cursor:pointer;"
+             onclick="playVideo('Assistance-and-support1.mp4','video5','thumb5');">
+      </div>
+      <video id="video5" width="100%" height="360" controls style="margin-top:15px; display:none; border-radius:8px;">
+        <source src="" type="video/mp4">
+      </video>
+
+      <!-- Processes and Timing -->
+      <h5 class="mt-4">Processes and Timing</h5>
+      <a href="#" onclick="playVideo('Processes-and-timing1.mp4','video6','thumb6');return false;">Annual Open Enrollment</a><br>
+      <a href="#" onclick="playVideo('Processes-and-timing2.mp4','video6','thumb6');return false;">Special Enrollment Period</a><br>
+      <a href="#" onclick="playVideo('Processes-and-timing3.mp4','video6','thumb6');return false;">Employee enrollment deadlines</a><br>
+      <a href="#" onclick="playVideo('Processes-and-timing4.mp4','video6','thumb6');return false;">Bi-monthly updates</a><br>
+      <a href="#" onclick="playVideo('Processes-and-timing5.mp4','video6','thumb6');return false;">Wellness activity variety</a><br>
+      <div id="thumb6" style="margin-top:15px; text-align:center;">
+        <img src="images/play-button.jpg" alt="Click to play video" style="width:120px; cursor:pointer;"
+             onclick="playVideo('Processes-and-timing1.mp4','video6','thumb6');">
+      </div>
+      <video id="video6" width="100%" height="360" controls style="margin-top:15px; display:none; border-radius:8px;">
+        <source src="" type="video/mp4">
+      </video>
+
+      <!-- Special Circumstances -->
+      <h5 class="mt-4">Special Circumstances</h5>
+      <a href="#" onclick="playVideo('Special-circumstances1.mp4','video7','thumb7');return false;">Sole proprietors</a><br>
+      <a href="#" onclick="playVideo('Special-circumstances2.mp4','video7','thumb7');return false;">Growing enrollment</a><br>
+      <a href="#" onclick="playVideo('Special-circumstances3.mp4','video7','thumb7');return false;">Attracting employees</a><br>
+      <a href="#" onclick="playVideo('Special-circumstances4.mp4','video7','thumb7');return false;">High insurance rates</a><br>
+      <div id="thumb7" style="margin-top:15px; text-align:center;">
+        <img src="images/play-button.jpg" alt="Click to play video" style="width:120px; cursor:pointer;"
+             onclick="playVideo('Special-circumstances1.mp4','video7','thumb7');">
+      </div>
+      <video id="video7" width="100%" height="360" controls style="margin-top:15px; display:none; border-radius:8px;">
+        <source src="" type="video/mp4">
+      </video>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  function playVideo(file, playerId, thumbId) {
+    const player = document.getElementById(playerId);
+    const thumb = document.getElementById(thumbId);
+    if (thumb) thumb.style.display = "none";
+    const url=urls.get(normalize(file)); if(!url){alert("This video is not yet available. Please contact Angela.");return;} player.querySelector("source").src = url;
+    player.load();
+    player.style.display = "block";
+    player.play();
+  }
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- Back to Home -->
+    <div class="text-center mb-5">
+      <a href="index.html" class="btn btn-secondary">⬅ Back to Home</a>
+    </div>
+
+    <!-- Footer -->
+    <footer style="
+      margin: 60px auto 20px;
+      background: #fff;
+      padding: 20px;
+      text-align: center;
+      border-radius: 12px;
+      width: 95%;
+      max-width: 1200px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    ">
+      <p>
+        © &copy; <span id="year"></span>  Insurance With Angela |
+        <a href="privacy.html">Privacy Policy</a> |
+        <a href="terms.html">Terms of Use</a>
+      </p>
+   
+<!-- Social Icons -->
+<p class="social-icons">
+  <a href="https://www.facebook.com/insurancewithangela" target="_blank">
+    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/facebook.svg" alt="Facebook" width="24" height="24">
+  </a>
+  <a href="https://x.com/MassInsAngela" target="_blank">
+    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/x.svg" alt="X" width="24" height="24">
+  </a>
+</p>
+
+<style>
+  .social-icons {
+    margin-top: 10px;
+    text-align: center;
+  }
+  .social-icons a {
+    margin: 0 10px;
+    display: inline-block;
+    transition: transform 0.2s ease, filter 0.2s ease;
+  }
+  .social-icons a img {
+    vertical-align: middle;
+    filter: grayscale(100%) brightness(0) saturate(100%) invert(23%) sepia(71%) saturate(350%) hue-rotate(136deg) brightness(95%) contrast(97%);
+  }
+  .social-icons a:hover {
+    transform: scale(1.2);
+    filter: none;
+  }
+</style>
+
+
+    <p class="disclaimer" style="margin-top:10px; font-size:0.9rem; color:#555;">
+      Disclaimer: The information provided here is for educational purposes only and is not medical, legal or tax advice. <br>
+      General Informational Purposes Only (Use at Your Own Risk)<br>
+      Insurance With Angela is not liable for any reliance placed on these materials. <br>
+      We try to keep the information updated; please consult the official Massachusetts Health Connector or Mass Gov sites.
+    </p>
+    <p><a href="https://life.insurancewithangela.com/">Life Insurance</a></p></footer>
+
+  </div>
+
+  <!-- Floating Hire Me -->
+  <a href="https://my.mahealthconnector.org/directory/listing/angela-carlos-independent-broker" target="_blank" class="floating-hire">👉 Hire Me</a>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <script>
+const resourceEndpoint="https://espcfngxcjatkfbthghs.supabase.co/functions/v1/resource-access";
+let urls=new Map();
+const normalize=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'').replace(/pdf$/,'');
+async function checkPassword(){
+ const input=document.getElementById('password-input'), msg=document.getElementById('error-msg');
+ msg.style.display='block';msg.textContent='Checking access…';
+ try{const r=await fetch(resourceEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:input.value})});const data=await r.json();if(!r.ok)throw new Error(data.error||'Access unavailable');urls=new Map(data.files.map(f=>[normalize(f.name),f.url]));
+ document.querySelectorAll('[data-file]').forEach(a=>{const url=urls.get(normalize(a.dataset.file));if(url){a.href=url;a.target='_blank';a.rel='noopener noreferrer';}else{a.removeAttribute('href');a.title='Not yet available';}});
+ input.value='';msg.style.display='none';document.getElementById('password-screen').style.display='none';document.getElementById('resources-content').style.display='block';
+ }catch(e){msg.textContent=e.message||'Access unavailable';}
+}
+document.getElementById('password-input').addEventListener('keydown',e=>{if(e.key==='Enter')checkPassword();});
+</script>
+</body>
+</html>
