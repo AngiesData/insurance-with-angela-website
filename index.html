@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Insurance With Angela</title>
+  <meta name="description" content="Insurance With Angela - Licensed Massachusetts Health Connector broker helping small businesses find affordable health insurance.">
+
+  <!-- Social -->
+  <meta property="og:title" content="Insurance With Angela">
+  <meta property="og:description" content="Licensed Massachusetts Health Connector broker for small businesses.">
+  <meta property="og:image" content="images/ma-flag.png">
+  <meta property="og:url" content="https://insurancewithangela.com">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="images/ma-flag.png">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background: url('images/background.jpg') no-repeat center center fixed;
+      background-size: cover;
+    }
+
+    /* Sticky note */
+    #postit-note {
+      position: fixed;
+      top: 120px;
+      left: 15%;
+      transform: translateX(-50%);
+      width: 360px;
+      height: 280px;
+      background: url('images/post-it.jpg') no-repeat center;
+      background-size: cover;
+      padding: 70px 30px 20px 30px;
+      font-family: "Arial", sans-serif;
+      font-size: 22px;
+      font-weight: bold;
+      line-height: 1.4;
+      color: #222;
+      text-align: center;
+      box-shadow: 4px 6px 14px rgba(0,0,0,0.25);
+      opacity: 0.95;
+      z-index: 5000;
+    }
+    #postit-note p {
+      background-color: rgba(255, 255, 255, 0.6);
+      padding: 10px;
+      border-radius: 6px;
+    }
+    #postit-note span.deadline {
+      font-size: 18px;
+      color: #b22222;
+    }
+
+    /* Hero section */
+    .hero-card {
+      width: 95%;
+      max-width: 800px;
+      margin: 20px auto;
+      background:#fff;
+      padding:40px;
+      text-align:center;
+      border-radius: 20px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    }
+    .hero-card h1 {
+      font-size:3rem;
+      color:#006d77;
+      font-weight:bold;
+    }
+    .hero-card h2 {
+      font-size:1.5rem;
+      color:#444;
+    }
+
+    /* CTA section */
+    .cta-section {
+      background:#e0f4f1;
+      padding:30px;
+      text-align:center;
+      max-width: 800px;
+      margin: 20px auto;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .cta-section a {
+      display:inline-block;
+      margin:15px;
+      font-size:1.2rem;
+      padding:12px 25px;
+      border-radius:8px;
+      text-decoration:none;
+      background:#006d77;
+      color:#fff;
+      font-weight:bold;
+    }
+    .cta-section a:hover { background:#004f55; }
+
+    /* Cards */
+    .custom-card {
+      max-width: 800px;
+      margin: 20px auto;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      overflow:hidden;
+      transition:0.3s;
+    }
+    .custom-card:hover { transform:scale(1.02); }
+
+    .bubble-btn {
+      display:flex;
+      align-items:center;
+      cursor:pointer;
+      background:#e0f4f1;
+      padding:25px;
+      font-size:1.4rem;
+      font-weight:bold;
+      color:#006d77;
+    }
+    .bubble-btn img {
+      border-radius:50%;
+      width:70px;
+      height:70px;
+      margin-right:20px;
+    }
+    .expandable {
+      display:none;
+      background:#fff;
+      padding:25px;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 40px;
+      background:#fff;
+      padding:20px;
+      text-align:center;
+      border-radius:12px;
+      width:95%;
+      max-width:800px;
+      margin-left:auto;
+      margin-right:auto;
+      box-shadow:0 4px 15px rgba(0,0,0,0.15);
+    }
+    footer a { color:#006d77; font-weight:bold; text-decoration:none; margin:0 5px; }
+    footer a:hover { text-decoration:underline; }
+    footer .disclaimer { margin-top:10px; font-size:0.9rem; color:#555; }
+
+    /* Floating Hire */
+    .floating-hire {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: #006d77;
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 50px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      text-decoration: none;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+      transition: all 0.3s ease;
+      z-index: 1000;
+    }
+    .floating-hire:hover { background:#004f55; transform:scale(1.08); }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero-card, .cta-section, .custom-card, footer {
+        width: 95%;
+        margin: 15px auto;
+        padding: 20px;
+      }
+      .hero-card h1 { font-size: 2rem; }
+      .hero-card h2 { font-size: 1.2rem; }
+      .cta-section a {
+        display: block;
+        width: 100%;
+        margin: 10px 0;
+        font-size: 1rem;
+        padding: 12px;
+      }
+      .bubble-btn { font-size: 1.1rem; padding: 18px; }
+      .bubble-btn img { width: 50px; height: 50px; margin-right: 15px; }
+      .floating-hire {
+        bottom: 15px; right: 15px;
+        font-size: 1rem; padding: 10px 20px;
+      }
+      footer { font-size: 0.85rem; }
+      footer .disclaimer { font-size: 0.8rem; line-height: 1.4; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Post-It -->
+  <div id="postit-note">
+    <p>
+      <strong>Reminder:</strong><br>
+      Annual Enrollment +<br>
+      <span class="deadline">Don't miss the monthly deadlines for coverage the following month</span>
+    </p>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero-card">
+    <h1>Insurance With Angela</h1>
+    <h2>Massachusetts</h2>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <h3>📢 Before we begin, you'll need to hire Angela <br> as your licensed Massachusetts health insurance agent.</h3>
+    <p class="mt-2">Need instructions? 
+      <a href="https://betterhealthconnector.com/help-center-answers/business/assigning-and-updating-a-broker" target="_blank">Learn how to assign a broker</a>
+    </p>
+    <a href="https://my.mahealthconnector.org/directory?zoom=15&is_mile=1&directory_radius=10&keywords=carlos%2C%20angela&address=&directory_radius=10&center=&address_type=&category=0" target="_blank">Hire Angela</a>
+    <a href="resources.html">Client Resources (Password Required)</a>
+  </div>
+
+  <!-- About -->
+  <div class="card custom-card">
+    <div class="bubble-btn" onclick="toggleSection('about')">
+      <img src="images/ma-flag.png" alt="About"> About Angela
+    </div>
+    <div id="about" class="expandable">
+      <p>Welcome! I'm Angela, a licensed Massachusetts insurance agent specializing in small business health insurance.</p>
+    </div>
+  </div>
+
+  <!-- Contact -->
+  <div class="card custom-card">
+    <div class="bubble-btn" onclick="toggleSection('contact')">
+      <img src="images/angela-photo.jpg" alt="Contact"> Contact Angela
+    </div>
+    <div id="contact" class="expandable">
+      <h5>Email me directly:</h5>
+      <p><a href="mailto:health@insurancewithangela.com">health@insurancewithangela.com</a></p><p>Please do not email confidential medical, identity or payment information.</p>
+    </div>
+  </div>
+
+  <!-- Assistant -->
+  <div class="card custom-card">
+    <div class="bubble-btn" onclick="toggleSection('assistant')">
+      <img src="images/chat-bubble.png" alt="Assistant"> Talk to Angela’s Assistant
+    </div>
+    <div id="assistant" class="expandable">
+      <h3>💬 Angela’s Assistant</h3><p>For current information, visit the <a href="https://betterhealthconnector.com/business/">Massachusetts Health Connector</a> or email Angela. Interactive assistance is temporarily unavailable.</p></div>
+  </div>
+
+  <!-- Resources -->
+  <div class="card custom-card">
+    <div class="bubble-btn" onclick="toggleSection('resources')">
+      <img src="images/CurlyHairUp.jpg" alt="Resources"> Explore Health Connector Resources
+    </div>
+    <div id="resources" class="expandable">
+      <p>These resources are available once you hire Angela as your broker. After hiring, email Angela to obtain the private link.</p>
+      <p><a href="resources.html" class="btn btn-outline-primary">Go to Client Resources (Password Required)</a></p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+
+  <footer>
+    <p>
+       &copy; <span id="year"></span> Insurance With Angela | 
+      <a href="privacy.html">Privacy Policy</a> | 
+      <a href="terms.html">Terms of Use</a>
+    </p>
+
+<!-- Social Icons -->
+<p class="social-icons">
+  <a href="https://www.facebook.com/insurancewithangela" target="_blank">
+    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/facebook.svg" alt="Facebook" width="24" height="24">
+  </a>
+  <a href="https://x.com/MassInsAngela" target="_blank">
+    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/x.svg" alt="X" width="24" height="24">
+  </a>
+</p>
+
+<style>
+  .social-icons {
+    margin-top: 10px;
+    text-align: center;
+  }
+  .social-icons a {
+    margin: 0 10px;
+    display: inline-block;
+    transition: transform 0.2s ease, filter 0.2s ease;
+  }
+  .social-icons a img {
+    vertical-align: middle;
+    filter: grayscale(100%) brightness(0) saturate(100%) invert(23%) sepia(71%) saturate(350%) hue-rotate(136deg) brightness(95%) contrast(97%);
+  }
+  .social-icons a:hover {
+    transform: scale(1.2);
+    filter: none;
+  }
+</style>
+
+
+
+
+    <p class="disclaimer" style="margin-top:10px; font-size:0.9rem; color:#555;">
+      Disclaimer: The information provided here is for educational purposes only and is not medical, legal or tax advice. <br>
+      General Informational Purposes Only (Use at Your Own Risk)<br>
+      Insurance With Angela is not liable for any reliance placed on these materials. <br>
+      We try to keep the information updated; please consult the official Massachusetts Health Connector or Mass Gov sites.
+    </p>
+  </footer>
+
+  <script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+
+
+
+  <!-- Floating Hire Me -->
+  <a href="https://my.mahealthconnector.org/directory?zoom=15&is_mile=1&directory_radius=10&keywords=carlos%2C%20angela&address=&directory_radius=10&center=&address_type=&category=0" target="_blank" class="floating-hire">👉 Hire Me</a>
+
+  <script>
+    function toggleSection(id) {
+      document.querySelectorAll('.expandable').forEach(sec => {
+        if (sec.id !== id) sec.style.display = "none";
+      });
+      const current = document.getElementById(id);
+      current.style.display = current.style.display === "block" ? "none" : "block";
+    }
+
+  </script>
+</body>
+</html>
