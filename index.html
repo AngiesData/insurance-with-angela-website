@@ -241,7 +241,7 @@
       <img src="images/angela-photo.jpg" alt="Contact"> Contact Angela
     </div>
     <div id="contact" class="expandable">
-      <h5>Contact Angela</h5><form id="health-contact"><label for="hc-name">Your name</label><input class="form-control mb-2" id="hc-name" name="name" required maxlength="120" autocomplete="name"><label for="hc-email">Email address</label><input class="form-control mb-2" id="hc-email" name="email" type="email" required maxlength="160" autocomplete="email"><label for="hc-confirm">Confirm email address</label><input class="form-control mb-2" id="hc-confirm" name="confirmEmail" type="email" required maxlength="160"><p>Please verify your email address. An incorrect address may delay delivery or result in unintended disclosure.</p><label for="hc-message">How can I help?</label><textarea class="form-control mb-2" id="hc-message" name="message" required maxlength="1000" rows="4"></textarea><p>Do not include medical, identity, payment or other sensitive information.</p><label><input type="checkbox" name="contact" value="yes" required> I authorize Angela to respond to this inquiry by email. This does not authorize unrelated marketing.</label><div hidden><input name="website" tabindex="-1" autocomplete="off"></div><p><button type="submit" class="btn" style="background:#006d77;color:white">Send my message</button></p><p role="status">This opens a prefilled email draft. Review it and click Send in your email app.</p></form>
+      <h5>Contact Angela</h5><form id="health-contact"><label for="hc-name">Your name</label><input class="form-control mb-2" id="hc-name" name="name" required maxlength="120" autocomplete="name"><label for="hc-email">Email address</label><input class="form-control mb-2" id="hc-email" name="email" type="email" required maxlength="160" autocomplete="email"><label for="hc-confirm">Confirm email address</label><input class="form-control mb-2" id="hc-confirm" name="confirmEmail" type="email" required maxlength="160"><p>Please verify your email address. An incorrect address may delay delivery or result in unintended disclosure.</p><label for="hc-message">How can I help?</label><textarea class="form-control mb-2" id="hc-message" name="message" required maxlength="1000" rows="4"></textarea><p>Do not include medical, identity, payment or other sensitive information.</p><label><input type="checkbox" name="contact" value="yes" required> I authorize Angela to respond to this inquiry by email. This does not authorize unrelated marketing.</label><div hidden><input name="website" tabindex="-1" autocomplete="off"></div><p><button type="submit" class="btn" style="background:#006d77;color:white">Send my message</button></p><p role="status">Your message is submitted directly to Angela. You do not need to open your email application.</p></form>
     </div>
   </div>
 
@@ -327,5 +327,27 @@
     }
 
   </script>
-<script>const hc=document.querySelector('#health-contact'),he=document.querySelector('#hc-email'),ce=document.querySelector('#hc-confirm');function hcCheck(){ce.setCustomValidity(he.value.trim()===ce.value.trim()?'':'Email addresses must match.');}he.addEventListener('input',hcCheck);ce.addEventListener('input',hcCheck);hc.addEventListener('submit',e=>{e.preventDefault();hcCheck();if(!hc.reportValidity())return;const d=new FormData(hc);if(d.get('website'))return;location.href='mailto:'+['health','insurancewithangela.com'].join('@')+'?subject='+encodeURIComponent('Small business health insurance inquiry')+'&body='+encodeURIComponent(['Name: '+d.get('name'),'Email: '+d.get('email'),'Message: '+d.get('message'),'Email response consent confirmed.'].join('\r\n'));hc.querySelector('[role=status]').textContent='Your email draft should open. Review it and click Send in your email app. Nothing has been sent by this website.';});</script></body>
+<script>
+const hc=document.querySelector('#health-contact'),he=document.querySelector('#hc-email'),ce=document.querySelector('#hc-confirm'),hs=hc.querySelector('[role=status]'),hb=hc.querySelector('button[type=submit]');
+let pending=null,busy=false;
+function hcCheck(){ce.setCustomValidity(he.value.trim()===ce.value.trim()?'':'Email addresses must match.');}
+he.addEventListener('input',hcCheck);ce.addEventListener('input',hcCheck);
+hc.addEventListener('submit',async e=>{
+ e.preventDefault();if(busy)return;hcCheck();if(!hc.reportValidity())return;
+ const d=Object.fromEntries(new FormData(hc));if(d.website)return;
+ for(const k of ['name','email','confirmEmail','message'])d[k]=d[k].trim();
+ const signature=JSON.stringify(d);
+ if(!pending||pending.signature!==signature)pending={signature,id:crypto.randomUUID()};
+ busy=true;hb.disabled=true;hs.textContent='Sending your message…';
+ try{
+ const res=await fetch('https://espcfngxcjatkfbthghs.supabase.co/functions/v1/health-contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...d,id:pending.id})});
+ const result=await res.json();
+ if(!res.ok){hs.textContent=typeof result.error==='string'?result.error:'Unable to confirm submission. Please retry.';return;}
+ if(result.id!==pending.id){hs.textContent='Unable to confirm submission. Please retry.';return;}
+ if(['name','email','confirmEmail','message'].every(k=>hc.elements[k].value.trim()===d[k]))hc.reset();
+ pending=null;hcCheck();hs.textContent='Your message has been submitted. Angela will respond by email.';
+ }catch{hs.textContent='Unable to confirm submission. Please retry.';}
+ finally{busy=false;hb.disabled=false;}
+});
+</script></body>
 </html>
